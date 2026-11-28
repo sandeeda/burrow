@@ -1,7 +1,7 @@
 # Burrow — Progress
 
 ## Current phase
-**Phase 4 — Launch prep (v0.1.0)** — in progress.
+**Phase 4 — Launch prep (v0.1.0)** — v0.1.0 released 2026-11-28; remaining: owner sets social preview, reviews drafts and posts.
 
 Phase 3 ✅ DONE (2026-11-27): owner confirmed the fresh-machine test works. Extras done at his request: repo public, Homebrew tap, HEIC + video thumbnails, Airbnb-inspired redesign.
 
@@ -113,13 +113,16 @@ Errors: `{error}` with 400 invalid path, 403 permission/read-only/CSRF, 404, 409
 - [x] Homebrew: public repo sandeeda/homebrew-tap; SSH deploy key (write, that repo only) stored as secret HOMEBREW_TAP_DEPLOY_KEY; GoReleaser pushes Casks/burrow.rb on release. Verify `brew install sandeeda/tap/burrow` on macOS after v0.1.0 is published.
 - [x] Phase 4: launch README (comparison table, FAQ, security, roadmap) + launch kit in docs/launch/ — kept local only, gitignored at owner's request (Show HN, r/selfhosted, r/homelab, r/golang, X thread, LinkedIn, Product Hunt, checklist)
 - [x] Multi-instance support (--hostname gets its own tsnet + auth dirs) so the README FAQ is true
-- [ ] Tag v0.1.0 → draft release (CI builds it)
-- [ ] [HUMAN] Review launch drafts, decide on AI disclosure line, record demo GIF, publish the release, post
-- [ ] After publish: verify `brew install sandeeda/tap/burrow` on a macOS runner; optional winget PR
+- [x] Tag v0.1.0 → draft release (CI builds it)
+- [x] [HUMAN] Demo recorded (2026-11-28); cut to docs/demo.gif (in README) + launch assets in docs/launch/assets/ (mp4, crisp 3x screenshots of the demo folder, PH gallery, social card). AI disclosure line included in drafts.
+- [x] [HUMAN] v0.1.0 published (2026-11-28)
+- [x] Verified the published release: `release-check.yml` installs via both README one-liners (Linux/macOS/Windows) and `brew install sandeeda/tap/burrow`, then starts Burrow and hits localhost — all green
+- [ ] [HUMAN] Upload docs/launch/assets/social-card.png as the GitHub social preview; review drafts; post
+- [ ] Optional: winget PR (manifests are a Release workflow artifact)
 - [ ] Then Phase 5: AI search (v1.1)
 
 ## Open questions
-- When to make the repo public? Proposed: at v0.1.0 launch (Phase 4). Free CodeQL only runs on public repos.
+- None right now.
 
 ## Decisions
 - Default branch `main`.
