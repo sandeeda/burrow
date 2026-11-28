@@ -1,0 +1,64 @@
+name: Release check
+
+# Installs the *published* release exactly the way the README tells people to
+# (one-liners and Homebrew) on fresh Linux, macOS and Windows machines, then
+# starts Burrow and checks it answers on localhost.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  one-liner:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Install (README one-liner)
+        if: runner.os != 'Windows'
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/sandeeda/burrow/main/install.sh | BURROW_INSTALL_DIR="$RUNNER_TEMP/bin" sh
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Install (README one-liner)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          irm https://raw.githubusercontent.com/sandeeda/burrow/main/install.ps1 | iex
+          "$env:LOCALAPPDATA\Programs\Burrow" | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+      - name: Smoke test
+        shell: bash
+        run: |
+          burrow --version
+          mkdir -p "$RUNNER_TEMP/share" && echo hello > "$RUNNER_TEMP/share/hello.txt"
+          echo "ci-check-password-123" > "$RUNNER_TEMP/pw"
+          burrow --password-file "$RUNNER_TEMP/pw" "$RUNNER_TEMP/share" > "$RUNNER_TEMP/out.log" 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/api/session; then echo; exit 0; fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/out.log"; exit 1
+
+  homebrew:
+    runs-on: macos-latest
+    steps:
+      - name: brew install sandeeda/tap/burrow
+        run: |
+          brew install sandeeda/tap/burrow
+          brew info sandeeda/tap/burrow
+      - name: Smoke test
+        run: |
+          burrow --version
+          mkdir -p "$RUNNER_TEMP/share" && echo hello > "$RUNNER_TEMP/share/hello.txt"
+          echo "ci-check-password-123" > "$RUNNER_TEMP/pw"
+          burrow --password-file "$RUNNER_TEMP/pw" "$RUNNER_TEMP/share" > "$RUNNER_TEMP/out.log" 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/api/session; then echo; exit 0; fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/out.log"; exit 1
