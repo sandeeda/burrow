@@ -13,9 +13,7 @@ Turn any folder on your computer into a private drive you can open from your pho
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
-<!-- Demo: record a ~15 s phone screen capture (open app → swipe photos → play a video → upload from camera),
-     save it as docs/demo.gif and replace this comment with:
-     <p align="center"><img src="docs/demo.gif" width="320" alt="Burrow on a phone"></p> -->
+<p align="center"><img src="docs/demo.gif" width="300" alt="Burrow on a phone: home screen with folder cards, swiping through photos, browsing folders and opening a document"></p>
 
 ```console
 $ burrow ~/Pictures
